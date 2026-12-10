@@ -1,0 +1,61 @@
+{
+  "schema": "a11-financial2-whole-frame-v1",
+  "url": "https://skulddata.cs.umass.edu/traces/storage/Financial2.spc.bz2",
+  "official_compressed_bytes": 19901819,
+  "pinned_first_1048576_sha256": "fb4068a5feafc685c8e9605fd7095ae7f26aee452a273618cf1e2a884f1f59db",
+  "prior_used_held_rows": [
+    [
+      1,
+      2048
+    ],
+    [
+      8193,
+      10240
+    ],
+    [
+      16385,
+      18432
+    ],
+    [
+      10241,
+      11264
+    ],
+    [
+      20481,
+      21504
+    ],
+    [
+      40961,
+      41984
+    ],
+    [
+      81921,
+      82944
+    ],
+    [
+      102401,
+      103424
+    ],
+    [
+      122881,
+      123904
+    ]
+  ],
+  "contiguous_warm_rows": 8192,
+  "held_block_rows": 2048,
+  "capacity_slots": 64,
+  "ordinal_strata": 8,
+  "blocks_per_stratum": 3,
+  "random_seed_from_os_before_acquisition": "b1127c82e0d3b683e620079082c31566b7be0c741ba6e06b89549ad64e48379a",
+  "eligible_frame": "Starting after the first 8192 source records, partition the complete suffix into nonoverlapping 2048-row held blocks. Exclude the terminal incomplete block and every held block overlapping any listed prior-scored ranges (warm preludes may traverse historical rows but are never scored). Divide ordered remaining blocks into eight nearly equal contiguous frame strata. Rank by SHA-256(seed, stratum, original grid ID) and choose three lowest per stratum without replacement. No redraw, tuning or support-based exclusion.",
+  "controls": "All six unchanged 64-cell policies see identical contiguous 8192-row local warm history then immediate 2048 held rows with no reset between segments. Reset only before each new group's bounded prefix. Truth for scoring scoped to this forward history. Pair exact known reads against FIFO, scan-LRU, scan-LFU and two fixed ablations. Preserve zero-support blocks, and report observed separate same-budgets guard outcomes.",
+  "uncertainty": "Design-weighted ratio of estimated finite-frame net exact successes and known support using same-stratum expansions. Report linearized stratified SRS without-replacement standard error/FPC and approximate normal interval cautiously, alongside conservative simultaneous Hoeffding bound (independent strata, ignoring FPC, Bonferroni across numerator and denominator for five contrasts) with valid mathematical bounds. Both concern only this archive's eligible bounded window frame, not production or population. Ratio unavailable when estimated known denominator is zero. No effect threshold or revision of original +10pp FAIL.",
+  "acquisition": "One request; exact official 200 and Content-Length 19901819, no redirects or retries, identity content-encoding only. First MiB must match pinned range receipt before remainder. Verify publisher-provided digest if present; record complete SHA. On unacceptable conditions stop. Use approved SSD only, no raw distribution.",
+  "input_bounds": {
+    "max_compressed_bytes": 19901819,
+    "max_complete_rows": 8000000,
+    "max_expanded_bytes": 300000000,
+    "max_line_bytes": 256,
+    "fields": "exact five standard numeric metadata/op fields with chronological timestamps; required complete terminal records"
+  }
+}

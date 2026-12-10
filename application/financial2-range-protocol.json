@@ -1,0 +1,10 @@
+{
+  "schema": "a11-financial2-range-v1",
+  "source_url": "https://skulddata.cs.umass.edu/traces/storage/Financial2.spc.bz2",
+  "range": "bytes=0-1048575",
+  "license": "CC BY 4.0 repository default, source page names no exception; courtesy Ken Bates, Bruce McNutt and Storage Performance Council",
+  "windows": [[1,2048],[8193,10240],[16385,18432]],
+  "slots": [16,64,128],
+  "projection": "Only five standard SPC metadata fields accepted. Start addresses within workload-local unit map to opaque ordinals per window; times and sizes are discarded. All cold slices retained, no claim of representativeness.",
+  "conditions": "Exactly one admitted HTTP 206; range and response length must match, no redirects or retries. Optional-field contamination or insufficient complete rows aborts; no substitute."
+}

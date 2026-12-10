@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A11 RouteAge · Equal-byte lab</title><link rel="stylesheet" href="/bench.css"><script defer src="/bench.js"></script></head>
+<body><main><nav aria-label="Research workbench"><a href="/evidence">Open authored exact-key citation example</a></nav>
+<header><p class="kicker">A11 / CACHE POLICY RESEARCH</p><h1>RouteAge Equal-Byte Lab</h1><p>Compare exact-key cache policies on identical ordered requests and packed state budgets. Judge accuracy and work together, not as a single leaderboard.</p></header>
+<aside class="gate"><strong>Locked 216-run study: FAIL.</strong> RouteAge improved on FIFO by <strong>+4.99 pp</strong>, short of the predeclared <strong>+10 pp</strong> target (128 slots, after rotation). The eight-read-probe guard passed. Exploratory results never change that verdict.</aside>
+<section><h2>01 · Design a matched benchmark</h2><form id="config"><fieldset id="setup"><legend>Study inputs</legend>
+<label>Input source<select id="mode"><option value="transfer">Frozen synthetic agent-memory transfer</option><option value="generated" selected>Generated paired workloads</option><option value="csv">Approved opaque CSV</option><option value="spc" id="spc" disabled>Verified UMass SPC windows (enable at launch)</option><option value="spc-later" id="spc-later" disabled>Verified later UMass SPC slices · fixed 16 / 64 / 128 slots</option><option value="spc-financial2" id="spc-financial2" disabled>Verified UMass Financial2 prefix · fixed 16 / 64 / 128 slots</option></select></label>
+<fieldset id="generated"><legend>Generated inputs and paired seeds</legend><div class="options">
+<label><input type="checkbox" name="workload" value="uniform" checked> Uniform keys</label>
+<label><input type="checkbox" name="workload" value="zipf"> Zipf hot keys</label>
+<label><input type="checkbox" name="workload" value="phase" checked> Rotating hot keys</label>
+</div><div class="options"><label>Events per seed<input id="events" type="number" min="128" max="8192" value="1600" required></label>
+<label>Key universe<input id="keys" type="number" min="16" max="512" value="128" required></label>
+<label>3–6 comma-separated seeds<input id="seeds" maxlength="72" value="11003, 11017, 11027, 11047" required></label></div></fieldset>
+<div id="trace" hidden><label>Opaque trace CSV<input id="file" type="file" accept=".csv,text/csv"></label><p>Use authorized non-sensitive tokens only. Header: <code>operation,key</code>. Accepts read, write or access. No file name, raw key or content retained in results.</p></div>
+<p id="transfer-note" hidden>Predeclared replay: handoff and fan-out, eight disjoint seeds each, 64 slots and no tuning. Compare RouteAge with scan-LRU using the locked −2 pp descriptive interval floor, slot inspection and wrong-answer gates. Synthetic exact-key workload, not a production or live agent test.</p>
+<fieldset id="capacities"><legend>Equal capacity: choose 1–3</legend><div class="options">
+<label><input type="checkbox" name="capacity" value="8">8 slots</label><label><input type="checkbox" name="capacity" value="16" checked>16 slots</label>
+<label><input type="checkbox" name="capacity" value="32">32 slots</label><label><input type="checkbox" name="capacity" value="64" checked>64 slots</label>
+<label><input type="checkbox" name="capacity" value="128">128 slots</label><label><input type="checkbox" name="capacity" value="256">256 slots</label></div></fieldset>
+</fieldset><button class="primary" id="run">Run matched benchmark</button></form><p id="status" role="status" aria-live="polite"></p></section>
+<section aria-labelledby="compare"><h2 id="compare">02 · Paired accuracy differences</h2><p id="overview">Start a benchmark to compare policies.</p>
+<label>Visual focus<select id="focus" disabled></select></label>
+<svg id="chart" viewBox="0 0 580 185" role="img" aria-label="RouteAge known-read hit-rate differences from equal-byte baselines, also in the comparison table"></svg>
+<div class="table" tabindex="0" aria-label="Comparison table"><table><thead><tr><th scope="col">Workload</th><th scope="col">Slots</th><th scope="col">Baseline</th><th scope="col">Pairs</th><th scope="col">Δ pp</th><th scope="col">95% seed bootstrap (pp)</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<div id="transfer-detail" hidden><h3>Frozen transfer verdict</h3><p id="transfer-verdict"></p>
+<div class="table" tabindex="0" aria-label="Study sensitivity table"><table><thead><tr><th scope="col">Workload</th><th scope="col">Baseline</th><th scope="col">Seeds + / = / −</th><th scope="col">Leave-one-seed-out mean range (pp)</th><th scope="col">Median inspections / event · RouteAge vs baseline</th></tr></thead><tbody id="sensitivity"></tbody></table></div>
+<p id="protocol-hash"></p></div>
+<p>Intervals describe the chosen synthetic seeds only. A small observed trace window has no interval. Differences come from paired known-read accuracy, not all requests.</p></section>
+<section><h2>03 · Packed bytes, work and latency</h2>
+<p>All arms spend <code>6 × slots + 2</code> packed bytes. Interpreter, key mapping, truth and other overhead are excluded. The read column counts only lookups. Total probes per source event adds read and write slot inspections, then divides by original requests plus original writes. Miss admissions may add write inspections without adding a source event. Mean probes per write-path call divides write probes by source writes plus miss admissions; it is unavailable without a write-path call. Read-refresh record writes do not enter that denominator. Lower read probes can coexist with higher total work; record writes and fixed arithmetic are not part of the probe count. Local timings cover a complete Python scoring pass, including measurement bookkeeping, without controlled warm-up or execution order.</p>
+<div class="table" tabindex="0" aria-label="Work and timing table"><table><thead><tr><th scope="col">Policy</th><th scope="col">Packed B</th><th scope="col">Known reads</th><th scope="col">Known exact (pooled)</th><th scope="col">Worst read probes</th><th scope="col">Mean probes/read</th><th scope="col">Write probes (total)</th><th scope="col">Source writes</th><th scope="col">Miss admissions</th><th scope="col">Mean probes/write call</th><th scope="col">Source events</th><th scope="col">Mean total probes/source event</th><th scope="col">Record writes</th><th scope="col">Whole pass ms (median [range])</th></tr></thead><tbody id="timings"></tbody></table></div>
+<p id="scope"></p><p id="digest"></p><button id="export" type="button" disabled>Export auditable JSON</button></section>
+<noscript><p>Use the command-line lab if JavaScript is unavailable.</p></noscript>
+</main></body></html>

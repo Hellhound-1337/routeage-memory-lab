@@ -1,0 +1,13 @@
+{
+  "schema": "a11-archive-kernel-timing-v1",
+  "sources": "Only prior fixed byte-pinned UMass holds; no redraw, new data, substitution or changed admission semantics.",
+  "accuracy_protocol_sha256": "ce89bf00a7b35189504b7e795ebb875969bdec3114f90362c7db05a03674d162",
+  "parent_holdout_structural_sha256": "2c38453a2c3edb0da3567da9e89917ba78e859bd3798d4652bd1ff518f609f4b",
+  "arm_order_seed": 120913,
+  "warmups_per_cell": 1,
+  "throughput_repeats_per_cell": 3,
+  "sampled_latency_repeats_per_cell": 3,
+  "latency_stride": 8,
+  "scopes": "Cold cache each pass; fixed input order; shuffled cell traversal. Use precomputed truth outside timing. Throughput is instrumented Python dispatch including method calls, not HTTP or storage. Latency wraps sampled read and distinct source-write/miss-admit calls without subtracting clock floor. Memory gives packed bytes and counted Python object shell; not total process memory or RF conditions.",
+  "limits": "No inference, benchmark certification, independence, population interval, device comparison, production throughput or extrapolation. Keep locked +10-point fail and all sparse blocks."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "a11-agent-memory-holdout-protocol-v1",
+  "status": "Predeclared private synthetic transfer study; never revises the previous locked +10 pp FAIL.",
+  "workloads": [
+    {"name": "handoff", "seeds": [27001,27011,27017,27031,27043,27059,27061,27077]},
+    {"name": "fanout", "seeds": [37003,37013,37019,37021,37039,37049,37057,37061]}
+  ],
+  "seed_scope": "Independent disjoint seeded workloads; each seed's immutable ordered events replay across all arms; no tuning or selection of seed cases.",
+  "rounds": 192,
+  "steps_per_round": 6,
+  "agents": 8,
+  "tasks": 16,
+  "slot_capacity": 64,
+  "phase_split_round": 96,
+  "handoff_keyspace": "Shared task IDs below 512; bursts shift to the other task bank halfway through. Per turn: write one task revision, read prior turn's record, read a second labeled task record/version, write an unrelated agent scratch item, read that scratch item, read a never-written sentinel.",
+  "fanout_keyspace": "Agent-specific task namespaces, first revise own active task, then read next-agent instance (same logical task but isolated key), read a deterministic local history item, write a scratch slot, read prior-turn scratch, read a never-written sentinel. Current task bank rotates at midpoint.",
+  "primary_baseline": "scan_lru",
+  "secondary_baselines": ["fifo", "scan_lfu"],
+  "gate": {
+    "minimum_lower_bound_known_exact_delta_pp": -2.0,
+    "max_routeage_read_probes": 8,
+    "max_routeage_wrong_or_unknown_answers": 0,
+    "require_less_median_total_inspection_per_event_than_scan_lru": true,
+    "per_workload": true
+  },
+  "uncertainty": "95% percentile bootstrap over paired seed differences by workload only, 500 fixed-seed resamples (existing lab method). Report observed per-seed differences and exact positive/tie/negative counts; no significance or production generalization.",
+  "timer_policy": "Fixed-order Python whole-pass descriptive timings are recorded separately and excluded from structural identity and every gate.",
+  "preregistration_note": "Committed before the new generator is run. Author of software also authored the protocol; this is a separate synthetic holdout, not independent real workload evidence."
+}

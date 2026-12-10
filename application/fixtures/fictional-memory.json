@@ -1,0 +1,17 @@
+{
+  "case": "Fictional lantern fair setup; authored evidence cards",
+  "keys": {"opening-time":1,"workshop-table":5,"signage":9,"lantern-box":12,"water-station":20,"cleanup":24,"exhibit-order":30,"quiet-area":37,"rain-plan":40,"unwritten-ticket-rule":90},
+  "records": [
+    ["opening-time","fictional-log/arrival#L1","The fair opens at 09:00."],
+    ["workshop-table","fictional-log/layout#L2","The repair workshop uses Table B."],
+    ["signage","fictional-log/layout#L3","Signs stand beside the north gate."],
+    ["lantern-box","fictional-log/stores#L4","Spare lanterns are in Box C."],
+    ["water-station","fictional-log/layout#L5","The water station is by the east bench."],
+    ["cleanup","fictional-log/crew#L6","The crew starts cleanup at 17:30."],
+    ["exhibit-order","fictional-log/layout#L7","The paper lantern exhibit comes first."],
+    ["quiet-area","fictional-log/layout#L8","The quiet area is in Alcove D."],
+    ["rain-plan","fictional-log/weather#L9","The indoor backup is the west hall."],
+    ["opening-time","fictional-log/arrival-correction#L10","The fair opening moved to 09:30."]
+  ],
+  "events": [["write",0],["write",1],["write",2],["write",3],["write",4],["write",5],["write",6],["write",7],["read","opening-time"],["write",8],["read","workshop-table"],["read","rain-plan"],["read","unwritten-ticket-rule"],["write",9],["read","opening-time"]]
+}

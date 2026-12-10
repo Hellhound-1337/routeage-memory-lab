@@ -1,0 +1,12 @@
+{
+  "schema": "a11-spc-later-ordinal-v1",
+  "source": "WebSearch1.spc.bz2",
+  "compressed_sha256": "af0fdbd26834387c8b8ad3d5052c8a1310136a1fd3514f00f663726bd679b15a",
+  "windows": [[32769,34816],[65537,67584],[131073,133120]],
+  "selection": "Fixed powers-of-two offsets beyond previously inspected 8192 rows. Adjacent follow-on 2048 rows each; chosen before scoring, no substitution for sparse windows.",
+  "benchmark_slots": [16,64,128],
+  "projection": "Equal start-address keys per source unit, common external operations, original row order, cold independent windows. No original keys or raw input emitted.",
+  "metrics": "Known-read and all-request accuracy with exact denominators, probes and original write vs miss admissions, equal packed bytes, Python timing outside structural identity. No cross-window significance or representative population claims.",
+  "protocol_scope": "Separate from the unchanged locked synthetic +10-point negative and the two original real sparse windows. All fixed windows are reported, even if empty denominators.",
+  "source_license": "UMass Trace Repository default CC BY 4.0, courtesy of Ken Bates (HP), Bruce McNutt (IBM), and Storage Performance Council"
+}

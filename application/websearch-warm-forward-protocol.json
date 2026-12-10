@@ -1,0 +1,15 @@
+{
+  "schema": "a11-websearch-warm-forward-v1",
+  "input": "Exact existing complete WebSearch1.spc.bz2",
+  "input_sha256": "af0fdbd26834387c8b8ad3d5052c8a1310136a1fd3514f00f663726bd679b15a",
+  "verified_total_source_rows": 1055448,
+  "held_start_percentiles_by_ordinal": [20,30,40,50,60,70,80,90],
+  "held_start_rule": "floor(verified_total_source_rows * fixed ordinal percentile / 100) + 1",
+  "warm_rows_immediately_preceding_each_held_start": 8192,
+  "held_rows_per_group": 2048,
+  "slots": 64,
+  "latency_stride": 16,
+  "arm_order_seed": 120914,
+  "scoring": "Process each group's contiguous warm prefix forward, then score only its immediate held records without resetting state, keys, versions or truth. Both segments use the same first-seen-unit/address ordinal mapping, with no future influence on assignments for the prefix. New empty state only before each fixed group's warm prefix. Do not reuse full-stream cumulative support as a cache hit or imply unlimited-history warming. Use exact same kernels, admission truth, budgets and rows across arms. Compare all five baselines/ablations, retain unsupported groups. Pair each known read, compute finite equal-group and read-weighted effects and omission range, never population CI.",
+  "limits": "Separate from all previous cold/null blocks and the original +10-point failure. One archive and a finite contiguous-window warm scope, not a representative population, controlled storage/network latency, or an approved deployment. No new data, policy tuning, run selection, raw distribution or external action."
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "a11-archive-block-holdout-v1",
+  "source_policy": "Only the two existing approved byte-pinned UMass/SPC inputs. No downloads or data substitutes.",
+  "ranges_for_each_source": [[10241,11264],[20481,21504],[40961,41984],[81921,82944],[102401,103424],[122881,123904]],
+  "range_choice": "Offsets 10,20,40,80,100,120 times 1024, all outside previously measured source ranges. Every block is a separate cold start; report all twelve, including zero-denominator blocks. No redraw and no pooling between sources.",
+  "slots": [16,64,128],
+  "packed_byte_budget": "6*slots+2 per policy; metrics/truth are evaluation state outside the policy budget",
+  "baselines": ["fifo","scan_lru","scan_lfu"],
+  "ablations": ["routeage_1route","routeage_no_read_refresh"],
+  "matching": "Both arms see identical local-unit/address ordinal streams; compare exact successes on each common known-cache read. Report both succeed, both fail, RouteAge only, and baseline only.",
+  "sensitivity": "Report known-read-weighted and equal-block means, min/max supported block effects, and exact same-source leave-one-supported-block-out range when at least three have denominators. These are finite archive sensitivity spreads, not confidence intervals or independent samples.",
+  "priority_claim": "Preserve the separate locked synthetic +10-point failure exactly. No population, latency-speedup, model or deployment claim."
+}
