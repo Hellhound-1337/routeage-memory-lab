@@ -1,36 +1,30 @@
 # RouteAge Compact Memory Experiment
 
-Measure a small eviction design against alternatives and keep its negative result visible.
+RouteAge beat FIFO on the held workload and finished behind scan-LRU. The proposed ten-point improvement never materialized.
 
-## Run locally
+## Try the local example
 
-Use Python 3.12 and the standard library. Run from this directory. 
+From the repository root, use Python 3.12 and its standard library.
 
-    python3.12 -B application/a11.py visual --port 0
+```sh
+python3.12 -B application/a11.py visual --port 0
+```
 
-Open the printed loopback URL and stop with Ctrl+C.
+Open the local URL printed in the terminal. Select a generated workload. Hold capacity fixed and compare hit rates and lookup probes. A probe counts work inside the cache. It does not measure response time. Stop the server with Ctrl+C.
 
-## Demonstration
+## What the comparison shows
 
-Compare recovery and read costs on a bundled fictional workload. The original research improvement target was not met.
+The two-bucket policy uses compact exact keys. Over 23,277 known reads in 24 held archive blocks, the hit-rate difference was +1.461 percentage points against FIFO and −0.296 against scan-LRU at the same state budget. Conservative intervals did not clearly separate the policies. The held archive is separate from this checkout.
 
-## A fair cache comparison can return a useful negative
+## Command-line check
 
-RouteAge uses an exact-key compact state and a two-bucket policy; FIFO and scan-LRU provide simpler policy baselines at the same state budget. Hit rate and lookup probes are reported independently. The key question was the marginal gain from the replacement choice, not whether a larger cache can beat a smaller one. Workload generators support repeatable comparison, while the separately held archive avoids choosing only friendly workloads.
+```sh
+python3.12 -B application/a11.py --output result.json
+```
 
-In 24 held archive blocks, comprising 23,277 known reads, RouteAge gained 1.461 percentage points over FIFO and lost 0.296 versus scan-LRU. Conservative intervals did not clearly separate the policies and the prespecified ten-point gain was missed. Probes measure operations worth inspecting, not end-to-end latency; workload locality and implementation overhead can change the tradeoff. A stronger follow-up would pre-register workload types, compare same-byte budgets at several scales, and add wall-clock and tail latency.
+Choose an unused filename. The generated experiment writes JSON and will refuse to overwrite an existing file.
 
-**Reproduce:** From the Python 3.12 repository root use `python3.12 -B application/a11.py visual --port 0`, select a bundled generated workload and compare hit rates and probes at the same capacity. Stop with Ctrl+C. The prior archive is not shipped with the executable demo.
-
-## Checkout map
-
-- [application/a11.py](application/a11.py)
-
-## Visual evidence
-
-No screenshot is bundled with this review snapshot. The professional case study retains the existing labeled visual evidence.
-
-[Professional case study: decisions, findings and limits](https://app.notion.com/p/43298b9d18098181bd12c88fbba45fa5)
+[Entry point](application/a11.py) · [Private case study](https://app.notion.com/p/43298b9d18098181bd12c88fbba45fa5)
 
 ## Sources and redistribution
 
