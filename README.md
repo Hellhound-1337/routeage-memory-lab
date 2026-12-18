@@ -26,9 +26,7 @@ In 24 held archive blocks, comprising 23,277 known reads, RouteAge gained 1.461 
 
 - [application/a11.py](application/a11.py)
 
-## Visual evidence
-
-No screenshot is bundled with this review snapshot. The professional case study retains the existing labeled visual evidence.
+## Case study
 
 [Professional case study: decisions, findings and limits](https://app.notion.com/p/43298b9d18098181bd12c88fbba45fa5)
 
