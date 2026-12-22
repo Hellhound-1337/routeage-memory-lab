@@ -1,6 +1,6 @@
 # RouteAge Compact Memory Experiment
 
-Measure a small eviction design against alternatives and keep its negative result visible.
+A cache idea can sound elegant and still lose to an ordinary baseline. Measure a compact eviction design against alternatives and keep its negative result visible.
 
 ## Run locally
 
@@ -28,8 +28,8 @@ In 24 held archive blocks, comprising 23,277 known reads, RouteAge gained 1.461 
 
 ## Case study
 
-[Professional case study: decisions, findings and limits](https://app.notion.com/p/43298b9d18098181bd12c88fbba45fa5)
+[Portfolio case index](https://app.notion.com/p/43d98b9d1809817ba545c5c5d28013b0)
 
 ## Sources and redistribution
 
-Private review snapshot; no public distribution license is granted here.
+Portfolio demonstration. Copyright remains with the author; no public reuse license has been granted. See source notices for third-party data.
